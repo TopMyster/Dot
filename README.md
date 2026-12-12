@@ -28,6 +28,6 @@ Dot is an application for your Mac that sits in the menu bar for whenever you wa
 
 ## Installation
 
-1. Open the `.zip` from the [Releases](https://github.com/TopMyster/Dot/releases) page.
+1. Open the `.dmg` from the [Releases](https://github.com/TopMyster/Dot/releases) page.
 2. Drag the app to your **Applications** folder.
 3. Run the app.
