@@ -20,10 +20,12 @@ struct ContentView: View {
             if listNotes {
                 
                 Button("New Note", systemImage: "text.pad.header.badge.plus") {
-                    withAnimation {
+                    withAnimation(.bouncy) {
                         listNotes = false
                     }
-                }.buttonStyle(.bordered)
+                }
+                .buttonStyle(.bordered)
+                .keyboardShortcut("n", modifiers: .command)
                 
                 if !notes.isEmpty {
                     List {
@@ -45,6 +47,7 @@ struct ContentView: View {
                                         Image(systemName: "document.on.document")
                                     }
                                     .help("Copy Text")
+                                    .keyboardShortcut("c", modifiers: .command)
                                 }
                                 Divider()
                                 Text(note.content)
@@ -79,6 +82,7 @@ struct ContentView: View {
                         }
                     }
                     .buttonStyle(.bordered)
+                    .keyboardShortcut("s", modifiers: .command)
                     .disabled(title.isEmpty || content.isEmpty ? true : false)
                 }
                 .padding(.horizontal, 15)
