@@ -13,6 +13,7 @@ struct ContentView: View {
     @State private var listNotes: Bool = true
     @State private var title: String = ""
     @State private var content: String = ""
+    @State private var copied: Bool = false
     
     var body: some View {
         VStack {
@@ -21,10 +22,10 @@ struct ContentView: View {
                 
                 Button("New Note", systemImage: "text.pad.header.badge.plus") {
                     withAnimation(.bouncy) {
-                        listNotes = false
+                        listNotes.toggle()
                     }
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(.glass)
                 .keyboardShortcut("n", modifiers: .command)
                 
                 if !notes.isEmpty {
@@ -43,6 +44,7 @@ struct ContentView: View {
                                         let pasteboard = NSPasteboard.general
                                         pasteboard.clearContents()
                                         pasteboard.setString(note.content, forType: .string)
+                                        copied.toggle()
                                     } label: {
                                         Image(systemName: "document.on.document")
                                     }
@@ -73,6 +75,14 @@ struct ContentView: View {
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                     Spacer()
+                    Button {
+                        withAnimation {
+                            listNotes.toggle()
+                        }
+                    } label: {
+                        Image(systemName: "house")
+                    }
+                    .buttonStyle(.borderless)
                     Button("Save", systemImage: "bookmark") {
                         notes.append(Note(title: title, content: content))
                         title = ""
@@ -81,7 +91,7 @@ struct ContentView: View {
                             listNotes = true
                         }
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(.glass)
                     .keyboardShortcut("s", modifiers: .command)
                     .disabled(title.isEmpty || content.isEmpty ? true : false)
                 }
@@ -102,6 +112,7 @@ struct ContentView: View {
         }
         .padding()
         .frame(width: 450, height: 250)
+        .sensoryFeedback(.alignment, trigger: copied)
     }
 }
 
