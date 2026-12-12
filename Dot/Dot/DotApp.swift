@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct DotApp: App {
@@ -14,5 +15,6 @@ struct DotApp: App {
             ContentView()
         }
         .menuBarExtraStyle(.window)
+        .modelContainer(for: Note.self)
     }
 }

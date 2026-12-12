@@ -6,12 +6,15 @@
 //
 
 import SwiftUI
+import SwiftData
 import AppKit
 
+
 struct ContentView: View {
-    @State var notes: [Note] = []
+    @Environment(\.modelContext) private var context
+    @Query(sort: \Note.date) private var notes: [Note]
     @State private var listNotes: Bool = true
-    @State private var title: String = ""
+    @State private var title: String = "Untitled Note"
     @State private var content: String = ""
     @State private var copied: Bool = false
     
@@ -58,18 +61,14 @@ struct ContentView: View {
                         }
                         .onDelete {indexSet in
                             withAnimation {
-                                notes.remove(atOffsets: indexSet)
+                                for index in indexSet {
+                                    context.delete(notes[index])
+                                }
+                                try? context.save()
                             }
                         }
                     }
                     .textSelection(.enabled)
-                    .mask (
-                        VStack {
-                            Rectangle()
-                        }
-                            .frame(height: 150)
-                            .blur(radius: 30)
-                    )
                 } else {
                     Text("No notes yet...")
                         .foregroundStyle(.secondary)
@@ -91,11 +90,13 @@ struct ContentView: View {
                     }
                     .buttonStyle(.borderless)
                     Button("Save", systemImage: "bookmark") {
-                        notes.append(Note(title: title, content: content))
-                        title = ""
+                        let newNote = Note(title: title, content: content)
+                        context.insert(newNote)
+                        try? context.save()
+                        title = "Untitled Note"
                         content = ""
                         withAnimation {
-                            listNotes = true
+                            listNotes.toggle()
                         }
                     }
                     .buttonStyle(.glass)
@@ -114,13 +115,6 @@ struct ContentView: View {
                             .font(.custom("default", size: 15))
                             .scrollContentBackground(.hidden) 
                     }
-                    .mask (
-                        VStack {
-                            Rectangle()
-                        }
-                            .frame(height: 150)
-                            .blur(radius: 30)
-                    )
                 }.padding()
             }
         }
