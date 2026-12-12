@@ -63,6 +63,13 @@ struct ContentView: View {
                         }
                     }
                     .textSelection(.enabled)
+                    .mask (
+                        VStack {
+                            Rectangle()
+                        }
+                            .frame(height: 150)
+                            .blur(radius: 30)
+                    )
                 } else {
                     Text("No notes yet...")
                         .foregroundStyle(.secondary)
@@ -107,6 +114,13 @@ struct ContentView: View {
                             .font(.custom("default", size: 15))
                             .scrollContentBackground(.hidden) 
                     }
+                    .mask (
+                        VStack {
+                            Rectangle()
+                        }
+                            .frame(height: 150)
+                            .blur(radius: 30)
+                    )
                 }.padding()
             }
         }
